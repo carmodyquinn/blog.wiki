@@ -323,7 +323,7 @@ on Computer, ContainerID
 
 ## Search for String in ContainerLogs
 ```
-let searchString="Connection prematurely";
+let searchString="search string";
 let namespace="<put namespace here>";
 KubePodInventory
 | where Namespace == namespace 
