@@ -1,14 +1,16 @@
 The following pages contain KQL Queries that can be used for diagnostic or monitoring purposes.  Please note that the query results depend upon the scope defined as well as the time period that is chosen.
 
-[[_TOC_]]
+
 
 # How to use the kql queries
 The kql queries should be used from a log analytics space.  The easiest way to reach that is to select the AKS cluster of choice, then select the "logs" blade from the left hand menu and run a query.  Here is an example:
+
 ![image](https://github.com/carmodyquinn/blog/assets/6554803/c21ae28b-cbb5-4156-834d-1b4675e3325b)
 
 
 ## How to expand the scope to multiple clusters
 If you want to run the kql query across multiple clusters, then you must expand the scope and select multiple clusters using the scope window.  Make sure to select "Resource types"="Kubernetes services", then select the checkmark next to the desired clusters and click apply.  Your query will now run against those selected clusters as in this example:
+
 ![image](https://github.com/carmodyquinn/blog/assets/6554803/b119b80f-5e18-4d64-b490-bdde4d8f99ef)
 
 # AKS Cluster Inventory
@@ -338,10 +340,10 @@ KubePodInventory
 
 ## Graph Search String in ContainerLogs by time
 ```
-let searchString="Connection prematurely";
+let searchString="search string";
 let namespace="<put namespace here>";
 KubePodInventory
-//| where Namespace == namespace
+| where Namespace == namespace
 | extend JustContainerName=tostring(split(ContainerName, '/')[1])
 | extend InstanceName=strcat(ClusterId, '/', PodUid, '/', JustContainerName) 
 | distinct Namespace, Name, ControllerName, PodUid, ContainerID, InstanceName
